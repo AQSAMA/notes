@@ -5,11 +5,9 @@ import {
   StyleSheet,
   TouchableOpacity,
   Animated,
-  Dimensions,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import {
-  GestureHandlerRootView,
   Swipeable,
   RectButton,
 } from "react-native-gesture-handler";
@@ -17,7 +15,7 @@ import * as Haptics from "expo-haptics";
 import { useTheme } from "../hooks/useTheme";
 import { Note } from "../types";
 
-const SCREEN_WIDTH = Dimensions.get("window").width;
+
 
 interface NoteItemProps {
   note: Note;

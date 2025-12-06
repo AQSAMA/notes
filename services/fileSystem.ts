@@ -1,6 +1,6 @@
 import * as FileSystem from "expo-file-system/legacy";
 import { Note, Folder, FolderTreeNode } from "../types";
-import { v4 as uuidv4 } from "uuid";
+import { uuid } from "expo-modules-core";
 
 // Base directory for notes storage
 const NOTES_DIRECTORY = `${FileSystem.documentDirectory}notes/`;
@@ -107,7 +107,7 @@ export const createFolder = async (
 ): Promise<Folder> => {
   try {
     const metadata = await readMetadata();
-    const id = uuidv4();
+    const id = uuid.v4();
     const relativePath = parentPath ? `${parentPath}/${name}` : name;
     const fullPath = getFolderPath(relativePath);
 
@@ -462,7 +462,7 @@ export const createNote = async (
 ): Promise<Note> => {
   try {
     const metadata = await readMetadata();
-    const id = uuidv4();
+    const id = uuid.v4();
     const now = Date.now();
 
     const note: Note = {

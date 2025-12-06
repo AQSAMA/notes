@@ -412,10 +412,3 @@ export default function SettingsScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  headerButton: {
-    padding: 8,
-    marginHorizontal: 8,
-  },
-});

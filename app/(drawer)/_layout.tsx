@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
+import { View } from "react-native";
 import { Drawer } from "expo-router/drawer";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { StatusBar } from "expo-status-bar";
 import { DrawerContentComponentProps } from "@react-navigation/drawer";
 import { useTheme } from "../../hooks/useTheme";
@@ -16,7 +16,7 @@ export default function DrawerLayout() {
   }, [loadFolders]);
 
   return (
-    <GestureHandlerRootView
+    <View
       style={{ flex: 1, backgroundColor: theme.colors.background }}
     >
       <StatusBar style={theme.isDark ? "light" : "dark"} />
@@ -74,6 +74,6 @@ export default function DrawerLayout() {
           }}
         />
       </Drawer>
-    </GestureHandlerRootView>
+    </View>
   );
 }

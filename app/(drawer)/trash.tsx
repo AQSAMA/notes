@@ -1,5 +1,5 @@
 import React, { useEffect, useCallback } from 'react';
-import { View, StyleSheet, Alert, TouchableOpacity, Text } from 'react-native';
+import { View, StyleSheet, Alert, TouchableOpacity, Text, FlatList } from 'react-native';
 import { useRouter, useNavigation } from 'expo-router';
 import { DrawerActions } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,7 +8,7 @@ import { useNotesStore } from '../../stores/notesStore';
 import NoteItem from '../../components/NoteItem';
 import EmptyState from '../../components/EmptyState';
 import { Note } from '../../types';
-import { FlatList, RefreshControl } from 'react-native-gesture-handler';
+import { RefreshControl } from 'react-native-gesture-handler';
 
 export default function TrashScreen() {
   const theme = useTheme();
@@ -23,6 +23,27 @@ export default function TrashScreen() {
     permanentlyDeleteNote,
     emptyTrash,
   } = useNotesStore();
+
+  const handleEmptyTrash = useCallback(() => {
+    Alert.alert(
+      'Empty Trash',
+      'Are you sure you want to permanently delete all items in trash? This action cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Empty Trash',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await emptyTrash();
+            } catch (error) {
+              Alert.alert('Error', 'Failed to empty trash');
+            }
+          },
+        },
+      ]
+    );
+  }, [emptyTrash]);
 
   useEffect(() => {
     loadTrashedNotes();
@@ -49,28 +70,7 @@ export default function TrashScreen() {
           </TouchableOpacity>
         ) : null,
     });
-  }, [navigation, theme.colors.text, theme.colors.error, trashedNotes.length]);
-
-  const handleEmptyTrash = useCallback(() => {
-    Alert.alert(
-      'Empty Trash',
-      'Are you sure you want to permanently delete all items in trash? This action cannot be undone.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Empty Trash',
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await emptyTrash();
-            } catch (error) {
-              Alert.alert('Error', 'Failed to empty trash');
-            }
-          },
-        },
-      ]
-    );
-  }, [emptyTrash]);
+  }, [navigation, theme.colors.text, theme.colors.error, trashedNotes.length, handleEmptyTrash]);
 
   const handleNotePress = useCallback(
     (note: Note) => {
